@@ -1,58 +1,72 @@
 # Sistema de Controle de Oficina Mecânica
 
-Sistema desktop desenvolvido em Java para a disciplina de **Programação de Computadores III** (IFPR Campus Palmas · Prof. João Victor Motta), utilizando arquitetura **MVC**, interface gráfica **Swing** (GUI Builder do NetBeans) e banco de dados **MySQL** com **JDBC** e padrão **DAO**.
+Projeto desenvolvido para a disciplina de Programação de Computadores III, do curso de Bacharelado em Sistemas de Informação do IFPR - Campus Palmas, sob orientação do professor João Victor Motta.
 
----
+O sistema foi desenvolvido em Java para auxiliar no gerenciamento de uma oficina mecânica, permitindo o cadastro de clientes, mecânicos, veículos e ordens de serviço.
 
-## Tecnologias
+## Tecnologias utilizadas
 
-- **Java** (JDK 25 no `pom.xml`) e **Apache Maven**
-- **Java Swing** (NetBeans GUI Builder)
-- **MySQL 8+** e driver **MySQL Connector/J** (`8.0.33`)
-- **API Pública da Tabela FIPE** (consulta opcional de marcas e modelos)
+- Java JDK 25
+- Maven
+- Java Swing
+- MySQL 8+
+- JDBC
+- MySQL Connector/J 8.0.33
+- API FIPE (consulta de veículos)
 
-> Caso utilize outra versão do Java (como JDK 17 ou 21), basta ajustar `<maven.compiler.release>` no `pom.xml` ou nas propriedades do projeto no NetBeans.
+## Arquitetura
 
----
+O projeto utiliza o padrão MVC (Model-View-Controller), com separação entre as telas, regras de negócio e acesso ao banco de dados.
 
-## Estrutura do Projeto (MVC e OO)
+- **Model:** classes Pessoa, Cliente, Mecanico, Veiculo e OrdemServico.
+- **View:** telas desenvolvidas com Java Swing e NetBeans GUI Builder.
+- **Controller:** responsável pelas validações e regras do sistema.
+- **Persistence:** conexão JDBC e classes DAO responsáveis pelas operações no banco de dados.
 
-- **`application`**: classe `SistemaOficina`, ponto de entrada que abre a tela de login.
-- **`model`**: classes `Pessoa` (abstrata), `Cliente`, `Mecanico`, `Veiculo` e `OrdemServico`, aplicando encapsulamento, herança e polimorfismo (`@Override` em `getDetalheTipo()` e `getResumo()`).
-- **`view`**: telas Swing (`TelaLogin`, `TelaVeiculo`, `TelaPessoa` e `TelaOrdemServico`) sem acesso direto ao banco.
-- **`controller`**: validações e regras de negócio (`LoginController`, `VeiculoController`, `PessoaController` e `OrdemServicoController`).
-- **`persistence`**: conexão JDBC (`Conexao`), DAOs com `PreparedStatement` (`VeiculoDAO`, `PessoaDAO`, `OrdemServicoDAO`) e serviço FIPE (`FipeService`).
+## Banco de dados
 
----
+O banco utilizado é o `oficina_db`, composto pelas tabelas:
 
-## Banco de Dados
+- `pessoas`: armazena clientes e mecânicos, diferenciados pela coluna `tipo`.
+- `veiculos`: armazena os veículos cadastrados.
+- `ordens_servico`: armazena as ordens de serviço.
 
-O banco `oficina_db` possui 3 tabelas relacionadas por chaves estrangeiras (`pessoas`, `veiculos` e `ordens_servico`), armazenando clientes e mecânicos na mesma tabela diferenciados pela coluna `tipo`.
+O script de criação do banco está disponível na pasta `banco`.
 
-![Diagrama do Banco](docs/diagrama.png)
+## Funcionalidades
 
----
+- Cadastro, consulta, edição e exclusão de clientes.
+- Cadastro, consulta, edição e exclusão de mecânicos.
+- Cadastro e gerenciamento de veículos.
+- Consulta de veículos pela API FIPE.
+- Abertura e gerenciamento de ordens de serviço.
+- Atualização do status dos veículos.
+- Validações nos cadastros e operações do sistema.
 
-## Como Executar
+## Como executar
 
-1. **Clone o repositório:**
-  git clone https://github.com/ErickTiepo/2026-prog3-trabalho-OficinaMecanica.git
-   
-2. **Crie o banco de dados:** abra o **MySQL Workbench** e execute o script `banco/oficina_db.sql`. Ele cria o banco `oficina_db`, as tabelas, o usuário exclusivo `oficina_user` (senha `oficina123`, já configurado em `Conexao.java`) e registros iniciais de teste.
-3. **Abra e rode no NetBeans:** abra o projeto, aguarde o Maven baixar as dependências e pressione **`F6`**.
-4. **Acesso ao sistema:** entre com usuário **`admin`** e senha **`123`**.
+1. Clone o repositório:
 
----
+   ```bash
+   git clone https://github.com/ErickTiepo/2026-prog3-trabalho-OficinaMecanica.git
+   ```
 
-## Funcionalidades e Regras de Negócio
+2. Abra o MySQL Workbench e execute o script `banco/oficina_db.sql`.
 
-- **Veículos:** cadastro (manual ou via API FIPE), listagem, edição, busca por placa/modelo e exclusão.
-- **Clientes e Mecânicos:** cadastro e listagem unificada exibindo endereço ou especialidade conforme o tipo.
-- **Ordens de Serviço:** abertura e encerramento com atualização automática do status do veículo (`DISPONIVEL` / `OCUPADO`).
-- **Validações:** bloqueio de OS em veículo ocupado, bloqueio de reencerramento, proteção contra exclusão de registros com OS vinculada e avisos claros para campos inválidos ou duplicados.
+3. Abra o projeto no NetBeans.
 
----
+4. Execute a aplicação pressionando F6.
+
+## Acesso ao sistema
+
+**Usuário:** admin  
+**Senha:** 123
+
+As credenciais são utilizadas apenas para demonstração e desenvolvimento do projeto.
 
 ## Autor
 
-- **Erick Fernando Tiepo do Amaral** — Bacharelado em Sistemas de Informação · IFPR Campus Palmas
+**Erick Fernando Tiepo do Amaral**
+
+Bacharelado em Sistemas de Informação  
+Instituto Federal do Paraná - Campus Palmas
