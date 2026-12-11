@@ -18,7 +18,7 @@ O sistema foi desenvolvido em Java para auxiliar no gerenciamento de uma oficina
 
 O projeto utiliza o padrão MVC (Model-View-Controller), com separação entre as telas, regras de negócio e acesso ao banco de dados.
 
-- **Model:** classes Pessoa, Cliente, Mecanico, Veiculo e OrdemServico.
+- **Model:** classes `Pessoa`, `Cliente`, `Mecanico`, `Veiculo` e `OrdemServico`.
 - **View:** telas desenvolvidas com Java Swing e NetBeans GUI Builder.
 - **Controller:** responsável pelas validações e regras do sistema.
 - **Persistence:** conexão JDBC e classes DAO responsáveis pelas operações no banco de dados.
@@ -27,11 +27,13 @@ O projeto utiliza o padrão MVC (Model-View-Controller), com separação entre a
 
 O banco utilizado é o `oficina_db`, composto pelas tabelas:
 
-- `pessoas`: armazena clientes e mecânicos, diferenciados pela coluna `tipo`.
-- `veiculos`: armazena os veículos cadastrados.
-- `ordens_servico`: armazena as ordens de serviço.
+- **pessoas:** armazena clientes e mecânicos, diferenciados pela coluna `tipo`.
+- **veiculos:** armazena os veículos cadastrados.
+- **ordens_servico:** armazena as ordens de serviço.
 
 O script de criação do banco está disponível na pasta `banco`.
+
+![Diagrama do Banco](docs/diagrama.png)
 
 ## Funcionalidades
 
@@ -55,18 +57,18 @@ O script de criação do banco está disponível na pasta `banco`.
 
 3. Abra o projeto no NetBeans.
 
-4. Execute a aplicação pressionando F6.
+4. Execute a aplicação pressionando `F6`.
 
 ## Acesso ao sistema
 
-**Usuário:** admin  
-**Senha:** 123
+- **Usuário:** `admin`
+- **Senha:** `123`
 
 As credenciais são utilizadas apenas para demonstração e desenvolvimento do projeto.
 
 ## Autor
 
-**Erick Fernando Tiepo do Amaral**
+Erick Fernando Tiepo do Amaral
 
 Bacharelado em Sistemas de Informação  
 Instituto Federal do Paraná - Campus Palmas
