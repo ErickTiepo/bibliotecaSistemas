@@ -37,7 +37,7 @@ O banco `oficina_db` possui 3 tabelas relacionadas por chaves estrangeiras (`pes
 
 1. **Clone o repositório:**
    ```bash
-   git clone [https://github.com/ErickTiepo/2026-prog3-trabalho-OficinaMecanica](https://github.com/ErickTiepo/2026-prog3-trabalho-OficinaMecanica)".git"
+  git clone https://github.com/ErickTiepo/2026-prog3-trabalho-OficinaMecanica.git
    ```
 2. **Crie o banco de dados:** abra o **MySQL Workbench** e execute o script `banco/oficina_db.sql`. Ele cria o banco `oficina_db`, as tabelas, o usuário exclusivo `oficina_user` (senha `oficina123`, já configurado em `Conexao.java`) e registros iniciais de teste.
 3. **Abra e rode no NetBeans:** abra o projeto, aguarde o Maven baixar as dependências e pressione **`F6`**.
